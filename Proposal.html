@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <title>Iyawo Mi ❤️</title>
+
+  <!-- CONFETTI LIBRARY -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Patrick Hand', cursive;
+      background: linear-gradient(135deg, #ffdde1, #ffb6c1, #ff4d6d);
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .heart, .rose, .arrow, .mini-heart {
+      position: absolute;
+      opacity: 0.7;
+    }
+
+    /* Floating hearts rising straight up */
+    .heart {
+      font-size: 24px;
+      color: #ff4d6d;
+      bottom: -50px;
+      animation: rise 6s linear forwards;
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(0) rotate(0deg); opacity:0.5; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity:1; }
+    }
+
+    @keyframes popIn { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes fadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
+
+    .card {
+      background: rgba(255,255,255,0.95);
+      padding: 45px;
+      border-radius: 25px;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      animation: popIn 1s ease forwards;
+      border: 3px dashed #ff4d6d;
+      position: relative;
+    }
+
+    h1 { color: #ff1a75; margin-bottom: 10px; }
+    p { font-size: 18px; color: #444; line-height: 1.4; }
+
+    button {
+      font-size: 18px;
+      padding: 12px 28px;
+      margin: 20px 10px 0;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: absolute;
+    }
+
+    #yes { background-color: #ff1a75; color: white; position: relative; }
+    #yes:hover { transform: scale(1.15) rotate(-2deg); }
+    #no { background-color: #eee; color: #333; }
+
+    .doodle-girl {
+      position: absolute;
+      animation: sway 3s ease-in-out infinite alternate;
+      opacity: 0.9;
+    }
+
+    /* Stick girl sway animation */
+    @keyframes sway {
+      0% { transform: rotate(-5deg); }
+      100% { transform: rotate(5deg); }
+    }
+
+    .frame {
+      position: relative;
+      border: 6px dashed #ff4d6d;
+      padding: 40px;
+      border-radius: 20px;
+      max-width: 600px;
+      text-align: center;
+      background: rgba(255,255,255,0.9);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .corner-doodle { position: absolute; font-size: 28px; opacity: 0.6; }
+    .corner-top-left { top:10px; left:10px; }
+    .corner-top-right { top:10px; right:10px; }
+    .corner-bottom-left { bottom:10px; left:10px; }
+    .corner-bottom-right { bottom:10px; right:10px; }
+  </style>
+</head>
+<body>
+
+  <div id="container">
+    <div class="card" id="card">
+      <h1>Iyawo Mi 💕</h1>
+      <p>
+        It’s Valentine’s Day ❤️<br><br>
+        You’re my wife,<br>
+        my favorite human,<br>
+        and somehow still the one I’m trying to impress 😏<br><br>
+        So I have to ask…<br>
+        will you be my Valentine?<br>
+        (Again. And again. And forever.) 💕
+      </p>
+      <button id="yes">YES 😍</button>
+      <button id="no">No 😒</button>
+
+      <!-- Doodle girls -->
+      <div class="doodle-girl" style="right:-60px; bottom:20px;">
+        <svg width="100" height="200" viewBox="0 0 100 200">
+          <circle cx="50" cy="30" r="15" stroke="#ff4d6d" stroke-width="2" fill="none"/>
+          <line x1="50" y1="45" x2="50" y2="120" stroke="#ff4d6d" stroke-width="2"/>
+          <line x1="50" y1="60" x2="20" y2="90" stroke="#ff4d6d" stroke-width="2"/>
+          <line x1="50" y1="60" x2="80" y2="90" stroke="#ff4d6d" stroke-width="2"/>
+          <line x1="50" y1="120" x2="30" y2="180" stroke="#ff4d6d" stroke-width="2"/>
+          <line x1="50" y1="120" x2="70" y2="180" stroke="#ff4d6d" stroke-width="2"/>
+          <polygon points="35,75 65,75 50,120" stroke="#ff4d6d" stroke-width="2" fill="none"/>
+          <line x1="50" y1="30" x2="80" y2="10" stroke="#ff4d6d" stroke-width="2"/>
+          <polygon points="80,0 90,10 80,20 70,10" fill="#ff4d6d"/>
+        </svg>
+      </div>
+
+      <div class="doodle-girl" style="left:-60px; bottom:30px;">
+        <svg width="100" height="200" viewBox="0 0 100 200">
+          <circle cx="50" cy="30" r="15" stroke="#ff66a3" stroke-width="2" fill="none"/>
+          <line x1="50" y1="45" x2="50" y2="120" stroke="#ff66a3" stroke-width="2"/>
+          <line x1="50" y1="60" x2="20" y2="90" stroke="#ff66a3" stroke-width="2"/>
+          <line x1="50" y1="60" x2="80" y2="90" stroke="#ff66a3" stroke-width="2"/>
+          <line x1="50" y1="120" x2="30" y2="180" stroke="#ff66a3" stroke-width="2"/>
+          <line x1="50" y1="120" x2="70" y2="180" stroke="#ff66a3" stroke-width="2"/>
+          <polygon points="35,75 65,75 50,120" stroke="#ff66a3" stroke-width="2" fill="none"/>
+          <line x1="50" y1="30" x2="80" y2="10" stroke="#ff66a3" stroke-width="2"/>
+          <polygon points="80,0 90,10 80,20 70,10" fill="#ff66a3"/>
+        </svg>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const heartEmojis = ["💖","💕","💘","💗","💌"];
+    const roseEmojis = ["🌹","💐"];
+    const arrowEmojis = ["➡️","💘","💌","💝"];
+    const miniHearts = ["💖","💕","💗","💘"];
+
+    const noMessages = [
+      "Excuse you?? 😳",
+      "Haba Baby 😌",
+      "Be serious 😂",
+      "Not today 😏😭",
+      "Try again 😬",
+      "Hmm, nope 🙃😢",
+      "Really??????????",
+      "Think again 🤭😭",
+      "Oya be serious. Click yes.😝💔",
+      "You dey vex o 😤",
+      "Please stop choosing No 😭",
+      "Seriously?? 😢💔",
+      "Na wa with this fine music playing. 😭💔",
+      "You don't love me. After 4 years woman 😭",
+      "I guess this button shall disappear 😢",
+      "Bye, 😂"
+    ];
+
+    const noButton = document.getElementById("no");
+    const yesButton = document.getElementById("yes");
+    const card = document.getElementById("card");
+    const container = document.getElementById("container");
+    
+    let noCount = 0;
+
+    // Rising hearts
+    setInterval(()=>{
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+      heart.style.left = Math.random()*100 + "vw";
+      heart.style.fontSize = 24 + Math.random()*20 + "px";
+      heart.style.animationDuration = 5 + Math.random()*5 + "s";
+      document.body.appendChild(heart);
+      setTimeout(()=>heart.remove(),10000);
+    }, 400);
+
+    // NO button hover
+    noButton.addEventListener("mouseover", () => {
+      if (noCount < noMessages.length) {
+        noButton.innerText = noMessages[noCount];
+        noCount++;
+        
+        // Move inside card
+        const maxX = card.clientWidth - noButton.offsetWidth - 10;
+        const maxY = card.clientHeight - noButton.offsetHeight - 10;
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+        noButton.style.left = `${x}px`;
+        noButton.style.top = `${y}px`;
+      } else {
+        // Mini heart burst + confetti
+        for(let i=0;i<20;i++){
+          const mini=document.createElement("div");
+          mini.className="mini-heart";
+          mini.innerText=heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+          mini.style.left=noButton.offsetLeft+"px";
+          mini.style.top=noButton.offsetTop+"px";
+          mini.style.fontSize=12+Math.random()*16+"px";
+          mini.style.transition="all 1s ease-out";
+          document.body.appendChild(mini);
+          setTimeout(()=>{
+            mini.style.transform=`translate(${Math.random()*100-50}px, ${Math.random()*-150}px) rotate(${Math.random()*360}deg)`;
+            mini.style.opacity="0";
+          },10);
+          setTimeout(()=>mini.remove(),1100);
+        }
+        confetti({ particleCount: 50, spread: 100, origin: {x: (noButton.offsetLeft+noButton.offsetWidth/2)/window.innerWidth, y: (noButton.offsetTop+noButton.offsetHeight/2)/window.innerHeight} });
+        noButton.style.display="none";
+      }
+    });
+
+    // YES button
+    yesButton.addEventListener("click", ()=>{
+      confetti({ particleCount: 300, spread: 150, origin:{y:0.6} });
+      container.innerHTML=`
+        <div id="yesScreen" style="position: relative; width:100%; height:100%; overflow:hidden; display:flex; justify-content:center; align-items:center;">
+          <div class="frame">
+            <div class="corner-doodle corner-top-left">🌸</div>
+            <div class="corner-doodle corner-top-right">💖</div>
+            <div class="corner-doodle corner-bottom-left">✨</div>
+            <div class="corner-doodle corner-bottom-right">💘</div>
+            <h1 id="yesTitle" style="font-size:48px;margin-bottom:20px;animation:popIn 1s ease;">💖 YES!!! 💖</h1>
+            <p style="font-size:24px; max-width:500px; animation:fadeIn 2s ease;">
+              Finally o!! 😭<br>
+              Thank you for being my partner-in-crime,<br>
+              my home, and my forever Valentine ❤️
+            </p>
+          </div>
+        </div>
+      `;
+
+      const yesScreen = document.getElementById("yesScreen");
+
+      // Hearts rising
+      setInterval(()=>{
+        const heart = document.createElement("div");
+        heart.className="heart";
+        heart.innerText=heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+        heart.style.left=Math.random()*100 + "vw";
+        heart.style.fontSize=24+Math.random()*20 + "px";
+        heart.style.animationDuration=5+Math.random()*5+"s";
+        yesScreen.appendChild(heart);
+        setTimeout(()=>heart.remove(),10000);
+      }, 400);
+
+      // Roses floating
+      setInterval(()=>{
+        const rose = document.createElement("div");
+        rose.className="rose";
+        rose.innerText=roseEmojis[Math.floor(Math.random()*roseEmojis.length)];
+        rose.style.left=Math.random()*100 + "vw";
+        rose.style.fontSize=24+Math.random()*18 + "px";
+        rose.style.animation=`rise ${7+Math.random()*5}s linear forwards`;
+        yesScreen.appendChild(rose);
+        setTimeout(()=>rose.remove(),12000);
+      }, 600);
+
+      // Arrows
+      setInterval(()=>{
+        const arrow = document.createElement("div");
+        arrow.className="arrow";
+        arrow.innerText=arrowEmojis[Math.floor(Math.random()*arrowEmojis.length)];
+        arrow.style.left=Math.random()*100 + "vw";
+        arrow.style.fontSize=24+Math.random()*20 + "px";
+        arrow.style.animation=`rise ${5+Math.random()*5}s linear forwards`;
+        yesScreen.appendChild(arrow);
+        setTimeout(()=>arrow.remove(),10000);
+      }, 800);
+
+      // Continuous confetti
+      setInterval(()=>{ confetti({particleCount:50, spread:100, origin:{y:0.6}}); },1500);
+    });
+  </script>
+</body>
+</html>
